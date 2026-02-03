@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restricted Access - Aurora Division</title>
+  <style>
+    /* Background and font style */
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('https://auroraglass.github.io/You-re-Not-Supposed-To-Be-Here/assets/background.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Courier New', Courier, monospace;
+      color: #00ff00;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    /* Container for content */
+    .container {
+      background: rgba(0, 0, 0, 0.85);
+      padding: 50px;
+      border: 2px solid #00ff00;
+      border-radius: 15px;
+      max-width: 600px;
+      box-shadow: 0 0 20px #00ff00;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    h2.company {
+      font-size: 1.5em;
+      margin-bottom: 20px;
+      color: #00ff00;
+    }
+
+    p.warning {
+      font-size: 1.1em;
+      margin-bottom: 30px;
+      line-height: 1.5em;
+    }
+
+    input[type="password"] {
+      padding: 10px;
+      font-size: 1em;
+      border: 1px solid #00ff00;
+      border-radius: 5px;
+      background: black;
+      color: #00ff00;
+      width: 80%;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      background: black;
+      color: #00ff00;
+      border: 1px solid #00ff00;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background: #00ff00;
+      color: black;
+      transition: 0.3s;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AUTHORIZED PERSONNEL ONLY</h1>
+    <h2 class="company">Aurora Division</h2>
+    <p class="warning">
+      WARNING: You are attempting to access a restricted system.  
+      All activity is monitored. Unauthorized access will be prosecuted.  
+      Proceed only if you have clearance. Enter the security code to continue.
+    </p>
+    <input type="password" id="password" placeholder="Enter Security Code">
+    <br>
+    <button onclick="checkPassword()">Submit</button>
+  </div>
+
+  <script>
+    function checkPassword() {
+      const pass = document.getElementById('password').value.trim();
+      
+      if(pass === "Project Aurora Glass") {
+        window.location.href = "https://auroraglass.github.io/You-re-Not-Supposed-To-Be-Here/";
+      } else if(pass === "Top Secret") {
+        window.location.href = "https://auroraglass.github.io/Aurora-Glass-Final-Phase/";
+      } else {
+        alert("ACCESS DENIED: Invalid security code.");
+        document.getElementById('password').value = '';
+      }
+    }
+  </script>
+</body>
+</html>
